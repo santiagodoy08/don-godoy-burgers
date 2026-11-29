@@ -46,19 +46,11 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Contenedores tipo cápsula / tarjeta dibujada a mano */
     .flyer-card {
       background: var(--card-bg);
       border: 3px solid var(--navy);
       border-radius: 26px;
       box-shadow: 0 3px 0 var(--navy);
-    }
-
-    .flyer-pill {
-      background: var(--navy);
-      color: #FFFFFF;
-      border: 2.5px solid var(--navy);
-      border-radius: 9999px;
     }
 
     .price-btn {
@@ -74,7 +66,6 @@
       transform: scale(0.96);
     }
 
-    /* Cinta curva superior "TODAS NUESTRAS BURGERS VIENEN CON PAPAS FRITAS" */
     .ribbon-banner {
       background: var(--navy);
       color: #FFFFFF;
@@ -83,9 +74,54 @@
       box-shadow: 0 3px 0 rgba(8, 24, 43, 0.25);
     }
 
-    /* Toast de aviso no bloqueante */
     #toastBox {
       transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    /* Animaciones estilo GIF para la mascota anotando el pedido */
+    @keyframes chefFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-1.5deg); }
+    }
+    @keyframes pencilWrite {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      20% { transform: translate(3px, -2px) rotate(-12deg); }
+      40% { transform: translate(-2px, 1px) rotate(8deg); }
+      60% { transform: translate(4px, -1px) rotate(-10deg); }
+      80% { transform: translate(-1px, 2px) rotate(6deg); }
+    }
+    @keyframes notepadBounce {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(-2deg) translateY(1.5px); }
+    }
+    @keyframes winkBlink {
+      0%, 42%, 52%, 100% { transform: scaleY(1); }
+      47% { transform: scaleY(0.15); }
+    }
+    @keyframes sparkPop {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .anim-chef-body {
+      animation: chefFloat 2.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .anim-pencil {
+      animation: pencilWrite 0.95s ease-in-out infinite;
+      transform-origin: 85px 78px;
+    }
+    .anim-notepad {
+      animation: notepadBounce 1.2s ease-in-out infinite;
+      transform-origin: 36px 82px;
+    }
+    .anim-eye {
+      animation: winkBlink 3.6s ease-in-out infinite;
+      transform-origin: 52px 50px;
+    }
+    .anim-spark {
+      animation: sparkPop 1.4s ease-in-out infinite;
+      transform-origin: center;
     }
   </style>
 </head>
@@ -101,7 +137,6 @@
 
   <!-- Encabezado estilo flyer original -->
   <header class="max-w-2xl mx-auto px-3 sm:px-5 pt-4 pb-2">
-    <!-- Banderas a cuadros en esquinas superiores + acceso rápido al pedido -->
     <div class="flex items-start justify-between gap-2">
       <!-- Bandera a cuadros izquierda -->
       <svg viewBox="0 0 96 42" class="w-20 sm:w-24 h-auto shrink-0" aria-hidden="true">
@@ -117,35 +152,24 @@
       <!-- Mascota chef + Logo Don Godoy -->
       <div class="flex flex-col items-center text-center -mt-1">
         <div class="flex items-center justify-center gap-1 sm:gap-2">
-          <!-- Ilustración fiel de la mascota burger con gorro de chef guiñando el ojo -->
           <svg viewBox="0 0 140 130" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" aria-hidden="true">
-            <!-- Rayitas de acción -->
             <path d="M98 22 L112 14 M104 34 L120 30 M24 58 L10 54 M22 70 L8 72" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
-            <!-- Gorro de chef inclinado -->
             <path d="M40 34 C29 28 31 12 46 13 C52 4 78 5 83 15 C96 15 97 30 85 35 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
             <path d="M42 33 Q63 29 84 34" fill="none" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Cuerpo / pan superior de la mascota -->
             <path d="M28 66 C28 36 98 36 98 66 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
-            <!-- Ojo abierto izquierdo -->
             <ellipse cx="52" cy="52" rx="5.5" ry="7" fill="#FCFBF7" stroke="#08182B" stroke-width="3.2"/>
             <circle cx="53.5" cy="52" r="3" fill="#08182B"/>
-            <!-- Ojo guiñando derecho -->
             <path d="M68 51 Q75 45 82 52" fill="none" stroke="#08182B" stroke-width="3.8" stroke-linecap="round"/>
-            <!-- Boca sonriente + lengua -->
             <path d="M46 61 Q64 73 82 60" fill="none" stroke="#08182B" stroke-width="3.8" stroke-linecap="round"/>
             <path d="M68 64 C73 72 82 70 80 61" fill="#FCFBF7" stroke="#08182B" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- Queso / relleno ondulado -->
             <path d="M24 68 Q38 75 50 69 Q64 76 78 69 Q90 75 102 68" fill="none" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
-            <!-- Manitos -->
             <path d="M26 74 C15 74 14 91 27 91 C35 91 38 84 36 75" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
             <path d="M24 80 L30 80 M24 85 L30 85" stroke="#08182B" stroke-width="2.5" stroke-linecap="round"/>
             <path d="M100 74 C111 74 112 91 99 91 C91 91 88 84 90 75" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
             <path d="M96 80 L102 80 M96 85 L102 85" stroke="#08182B" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Base pan inferior -->
             <path d="M35 84 L91 84 C91 95 81 98 63 98 C45 98 35 95 35 84 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
           </svg>
 
-          <!-- Título Don Godoy + Morfate una BURGER -->
           <div class="text-left">
             <h1 class="font-logo text-4xl sm:text-6xl text-[#08182B] leading-none tracking-tight">
               DonGodoy
@@ -158,7 +182,7 @@
         </div>
       </div>
 
-      <!-- Bandera a cuadros derecha + indicador carrito -->
+      <!-- Bandera a cuadros derecha + carrito -->
       <div class="flex flex-col items-end gap-1.5 shrink-0">
         <svg viewBox="0 0 96 42" class="w-20 sm:w-24 h-auto" aria-hidden="true">
           <rect x="16" y="0" width="16" height="14" fill="#08182B"/>
@@ -177,7 +201,7 @@
       </div>
     </div>
 
-    <!-- Cartel NUESTRA CARTA con líneas de énfasis laterales -->
+    <!-- Cartel NUESTRA CARTA -->
     <div class="mt-1 flex items-center justify-center gap-2 sm:gap-4">
       <svg viewBox="0 0 36 44" class="w-7 h-9 shrink-0" aria-hidden="true">
         <path d="M32 10 L10 4 M30 22 L4 22 M32 34 L10 40" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
@@ -196,9 +220,8 @@
       </svg>
     </div>
 
-    <!-- Cinta con cajitas de papas fritas a ambos lados -->
+    <!-- Cinta con cajitas de papas fritas -->
     <div class="mt-2.5 flex items-center justify-center gap-2 sm:gap-3">
-      <!-- Cajita papas izquierda -->
       <svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" aria-hidden="true">
         <path d="M12 18 L4 12 M10 28 L2 28" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
         <rect x="20" y="10" width="6" height="20" rx="2" transform="rotate(-12 20 10)" fill="#FCFBF7" stroke="#08182B" stroke-width="3"/>
@@ -213,7 +236,6 @@
         </div>
       </div>
 
-      <!-- Cajita papas derecha -->
       <svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" aria-hidden="true">
         <path d="M52 18 L60 12 M54 28 L62 28" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
         <rect x="20" y="10" width="6" height="20" rx="2" transform="rotate(-12 20 10)" fill="#FCFBF7" stroke="#08182B" stroke-width="3"/>
@@ -224,75 +246,66 @@
     </div>
 
     <p class="text-center text-xs font-extrabold text-[#08182B]/80 mt-2">
-      Tocá <span class="underline">Simple</span>, <span class="underline">Doble</span> o <span class="underline">Triple</span> en cada burger para elegir y sumar a tu pedido
+      Tocá <span class="underline">Simple</span>, <span class="underline">Doble</span> o <span class="underline">Triple</span> en cada burger para agregar una nota y sumar a tu pedido
     </p>
   </header>
 
   <!-- Cuerpo principal -->
   <main class="max-w-2xl mx-auto px-3 sm:px-5 space-y-3.5 mt-1">
 
-    <!-- 1. Tarjetas horizontales de hamburguesas con ilustración + Simple / Doble / Triple -->
+    <!-- 1. Tarjetas horizontales de hamburguesas -->
     <section id="menuContainer" aria-label="Carta de hamburguesas" class="space-y-3"></section>
 
-    <!-- 2. Bloque doble inferior: Extras (izq) + Personalizá tu burger (der) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <!-- Tarjeta Extras -->
-      <div class="flyer-card p-3.5 sm:p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-center gap-2 mb-3">
-            <svg viewBox="0 0 24 28" class="w-5 h-6" aria-hidden="true">
-              <path d="M20 6 L6 2 M18 18 L4 22" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
-            <div class="bg-[#08182B] text-white px-6 py-1 rounded-2xl">
-              <h2 class="font-logo text-2xl sm:text-3xl leading-none">Extras</h2>
-            </div>
-            <svg viewBox="0 0 24 28" class="w-5 h-6" aria-hidden="true">
-              <path d="M4 6 L18 2 M6 18 L20 22" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
+    <!-- 2. Tarjeta de Sellos / Puntos Club Don Godoy -->
+    <section id="loyaltySection" class="flyer-card p-4 sm:p-5 bg-[#FCFBF7]" aria-label="Club Don Godoy Puntos">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-dashed border-[#08182B]/30 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-[#FFB81C] border-[2.5px] border-[#08182B] flex items-center justify-center text-xl shrink-0 shadow-[0_2px_0_#08182B]">
+            🏆
           </div>
-
-          <div id="extrasContainer" class="space-y-2"></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-logo text-2xl sm:text-3xl text-[#08182B] leading-none">Club Don Godoy</h2>
+              <span id="stampsCounterBadge" class="bg-[#08182B] text-[#FFB81C] rounded-full px-2.5 py-0.5 text-xs font-extrabold">
+                0 / 5 sellos
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs font-extrabold text-[#08182B]/80 mt-1">
+              Sumás <strong>1 sello por cada burger</strong>. ¡Al juntar 5 te ganás <strong>1 Cheese Simple GRATIS</strong>!
+            </p>
+          </div>
         </div>
-
-        <p class="text-[11px] font-bold text-[#08182B]/70 mt-3 text-center">
-          Tocá un extra para sumarlo al último ítem del pedido
-        </p>
       </div>
 
-      <!-- Tarjeta Personalizá tu burger -->
-      <div class="flyer-card p-3.5 sm:p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex justify-center mb-3">
-            <div class="bg-[#08182B] text-white px-5 py-1.5 rounded-2xl shadow-sm">
-              <h2 class="font-logo text-xl sm:text-2xl leading-none">Personalizá tu burger</h2>
-            </div>
-          </div>
+      <!-- Teléfono del cliente para identificar su tarjeta sin contraseña -->
+      <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <input
+          id="loyaltyPhoneInput"
+          type="tel"
+          inputmode="numeric"
+          placeholder="Tu celular (ej: 1122334455) para guardar tus sellos"
+          class="flex-1 px-3.5 py-2 rounded-2xl border-[2.5px] border-[#08182B] bg-white text-xs sm:text-sm font-bold focus:outline-none"
+        />
+        <span id="loyaltyPendingPreview" class="px-3 py-1.5 rounded-2xl border-2 border-[#08182B] bg-[#F7F5EE] text-xs font-extrabold text-center whitespace-nowrap">
+          +0 sellos con este pedido
+        </span>
+      </div>
 
-          <div class="flex items-center gap-3">
-            <!-- Ilustración línea limpia de hamburguesa a la izquierda -->
-            <svg viewBox="0 0 110 105" class="w-24 h-24 shrink-0" aria-hidden="true">
-              <path d="M24 22 L12 10 M38 14 L34 2 M16 36 L4 32" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Pan superior -->
-              <path d="M20 46 C20 24 94 24 94 46 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
-              <ellipse cx="44" cy="34" rx="3" ry="1.8" transform="rotate(-15 44 34)" fill="#08182B"/>
-              <ellipse cx="58" cy="31" rx="3" ry="1.8" fill="#08182B"/>
-              <ellipse cx="72" cy="34" rx="3" ry="1.8" transform="rotate(15 72 34)" fill="#08182B"/>
-              <!-- Lechuga / queso -->
-              <path d="M16 51 Q28 58 40 51 Q54 58 68 51 Q82 58 98 51" fill="none" stroke="#08182B" stroke-width="3.8" stroke-linecap="round"/>
-              <!-- Medallón -->
-              <rect x="20" y="58" width="74" height="13" rx="6.5" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8"/>
-              <!-- Pan inferior -->
-              <path d="M22 73 L92 73 C92 85 82 88 57 88 C32 88 22 85 22 73 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
-            </svg>
+      <!-- Grilla visual de 5 sellos -->
+      <div id="stampsGrid" class="mt-3.5 grid grid-cols-5 gap-2 sm:gap-3"></div>
 
-            <!-- Checklist interactivo de referencia rápida -->
-            <div id="referenceContainer" class="space-y-1.5 flex-1"></div>
-          </div>
-        </div>
-
-        <p class="text-[11px] font-bold text-[#08182B]/70 mt-3 text-center">
-          Al tocar Simple, Doble o Triple podés quitar o sumar ingredientes
-        </p>
+      <!-- Barra de estado / botón de canje cuando llega a 5 sellos -->
+      <div id="loyaltyRewardBar" class="mt-3 pt-2.5 border-t-2 border-[#08182B]/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold">
+        <span id="loyaltyStatusText" class="text-[#08182B]/80 text-center sm:text-left">
+          Cada burger que sumás al pedido carga un sello automáticamente al enviarlo.
+        </span>
+        <button
+          id="redeemRewardBtn"
+          type="button"
+          class="hidden price-btn px-4 py-2 rounded-full border-[2.5px] border-[#08182B] bg-[#FFB81C] text-[#08182B] font-poster font-bold italic text-sm uppercase shadow-[0_2px_0_#08182B] whitespace-nowrap"
+        >
+          🎁 Canjear Cheese Simple GRATIS
+        </button>
       </div>
     </section>
 
@@ -304,7 +317,6 @@
         class="price-btn rounded-full border-[3px] border-[#08182B] bg-[#08182B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]"
       >
         <span class="flex items-center gap-2">
-          <!-- Icono moto delivery -->
           <svg viewBox="0 0 64 42" class="w-8 h-6 shrink-0" aria-hidden="true">
             <path d="M2 14 L14 14 M4 21 L12 21 M2 28 L14 28" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
             <circle cx="22" cy="31" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/>
@@ -322,7 +334,6 @@
         class="price-btn rounded-full border-[3px] border-[#08182B] bg-[#FCFBF7] text-[#08182B] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]"
       >
         <span class="flex items-center gap-2">
-          <!-- Icono local / tienda -->
           <svg viewBox="0 0 54 44" class="w-7 h-6 shrink-0" aria-hidden="true">
             <path d="M8 18 L12 6 L42 6 L46 18 Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
             <path d="M8 18 C8 23 16 23 16 18 C16 23 24 23 24 18 C24 23 30 23 30 18 C30 23 38 23 38 18 C38 23 46 23 46 18" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -338,14 +349,86 @@
     <!-- 4. Resumen del pedido armado por el cliente -->
     <section id="carritoSection" class="flyer-card p-4 sm:p-5">
       <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <h2 class="font-logo text-2xl sm:text-3xl text-[#08182B]">Tu Pedido</h2>
-          <span id="cartBadge" class="bg-[#08182B] text-white rounded-full px-2.5 py-0.5 text-xs font-extrabold">
-            0 ítems
-          </span>
+        <div class="flex items-center gap-2.5">
+          <!-- Mascota animada anotando el pedido -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-[2.5px] border-[#08182B] bg-[#F7F5EE] flex items-center justify-center shrink-0 overflow-hidden shadow-[0_2px_0_#08182B]" title="Don Godoy anotando tu pedido">
+            <svg viewBox="0 0 130 120" class="w-full h-full" aria-hidden="true">
+              <!-- Chispitas de movimiento -->
+              <g class="anim-spark">
+                <path d="M104 20 L114 13 M108 31 L120 28 M18 32 L8 26" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Cuerpo / Cabeza de Burger Chef -->
+              <g class="anim-chef-body">
+                <!-- Gorro de chef -->
+                <path d="M40 32 C30 27 32 12 46 13 C52 5 76 6 81 15 C93 15 94 29 83 33 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
+                <path d="M42 31 Q62 27 82 32" fill="none" stroke="#08182B" stroke-width="3.2" stroke-linecap="round"/>
+
+                <!-- Pan superior -->
+                <path d="M28 62 C28 34 96 34 96 62 Z" fill="#F39C2E" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
+
+                <!-- Ojo izquierdo con parpadeo -->
+                <g class="anim-eye">
+                  <ellipse cx="51" cy="49" rx="5" ry="6.5" fill="#FCFBF7" stroke="#08182B" stroke-width="3"/>
+                  <circle cx="52.5" cy="49" r="2.8" fill="#08182B"/>
+                </g>
+
+                <!-- Ojo derecho guiñando -->
+                <path d="M67 48 Q74 42 80 49" fill="none" stroke="#08182B" stroke-width="3.6" stroke-linecap="round"/>
+
+                <!-- Sonrisa y lengüita concentrada -->
+                <path d="M46 57 Q62 67 79 56" fill="none" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M67 60 C71 67 79 65 77 57" fill="#E63926" stroke="#08182B" stroke-width="2.8" stroke-linecap="round"/>
+
+                <!-- Cheddar / Carne intermedia -->
+                <path d="M25 64 Q39 70 51 65 Q64 71 77 65 Q89 70 99 64" fill="none" stroke="#08182B" stroke-width="3.8" stroke-linecap="round"/>
+
+                <!-- Pan inferior -->
+                <path d="M34 76 L90 76 C90 86 80 89 62 89 C44 89 34 86 34 76 Z" fill="#E68A24" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Libreta de pedidos (mano izquierda) -->
+              <g class="anim-notepad">
+                <rect x="16" y="64" width="32" height="40" rx="5" fill="#FFFFFF" stroke="#08182B" stroke-width="3.5"/>
+                <!-- Espiral de la libreta -->
+                <path d="M22 61 L22 67 M28 61 L28 67 M34 61 L34 67 M40 61 L40 67" stroke="#08182B" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- Renglones escritos -->
+                <path d="M22 75 L41 75 M22 82 L38 82 M22 89 L42 89 M22 96 L34 96" stroke="#08182B" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Manito sosteniendo la libreta -->
+                <circle cx="17" cy="84" r="6.5" fill="#FCFBF7" stroke="#08182B" stroke-width="3.2"/>
+              </g>
+
+              <!-- Mano derecha con lápiz escribiendo -->
+              <g class="anim-pencil">
+                <!-- Lápiz amarillo -->
+                <g transform="rotate(-32 76 78)">
+                  <rect x="46" y="73" width="44" height="9" rx="2" fill="#FFB81C" stroke="#08182B" stroke-width="3"/>
+                  <!-- Goma de borrar -->
+                  <rect x="86" y="73" width="8" height="9" rx="2" fill="#E63926" stroke="#08182B" stroke-width="3"/>
+                  <!-- Punta del lápiz -->
+                  <polygon points="46,73 36,77.5 46,82" fill="#F7F5EE" stroke="#08182B" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="39,76.2 35,77.5 39,78.8" fill="#08182B"/>
+                </g>
+                <!-- Manito agarrando el lápiz -->
+                <circle cx="84" cy="79" r="7.5" fill="#FCFBF7" stroke="#08182B" stroke-width="3.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-logo text-2xl sm:text-3xl text-[#08182B] leading-none">Tu Pedido</h2>
+              <span id="cartBadge" class="bg-[#08182B] text-white rounded-full px-2.5 py-0.5 text-xs font-extrabold">
+                0 ítems
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs font-extrabold text-[#08182B]/75 mt-1">
+              ✍️ Don Godoy está tomando nota...
+            </p>
+          </div>
         </div>
 
-        <button id="clearCartBtn" type="button" class="px-3 py-1 rounded-full border-2 border-[#08182B] bg-[#F7F5EE] hover:bg-[#08182B] hover:text-white text-xs font-extrabold transition">
+        <button id="clearCartBtn" type="button" class="px-3 py-1 rounded-full border-2 border-[#08182B] bg-[#F7F5EE] hover:bg-[#08182B] hover:text-white text-xs font-extrabold transition shrink-0">
           Vaciar pedido
         </button>
       </div>
@@ -380,9 +463,8 @@
       </div>
     </section>
 
-    <!-- 5. Botón final idéntico al flyer: HACÉ TU PEDIDO POR WHATSAPP con banderas abajo -->
+    <!-- 5. Botón final idéntico al flyer: HACÉ TU PEDIDO POR WHATSAPP -->
     <div class="pt-1 flex items-center justify-between gap-2">
-      <!-- Bandera inferior izquierda -->
       <svg viewBox="0 0 72 42" class="w-12 sm:w-16 h-auto shrink-0" aria-hidden="true">
         <rect x="0" y="0" width="18" height="14" fill="#08182B"/>
         <rect x="36" y="0" width="18" height="14" fill="#08182B"/>
@@ -392,7 +474,6 @@
         <rect x="36" y="28" width="18" height="14" fill="#08182B"/>
       </svg>
 
-      <!-- Botón cápsula gigante -->
       <button
         id="sendWhatsAppBtn"
         type="button"
@@ -403,7 +484,6 @@
             <path d="M17 6 L4 2 M16 17 L2 17 M17 28 L4 32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
           </svg>
 
-          <!-- Logo WhatsApp blanco -->
           <svg viewBox="0 0 32 32" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 fill-white" aria-hidden="true">
             <path d="M16 3C8.82 3 3 8.82 3 16c0 2.46.69 4.86 1.99 6.94L3.2 29l6.24-1.74A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.16 0-4.27-.62-6.1-1.78l-.44-.28-3.7 1.03 1.01-3.6-.3-.46A10.55 10.55 0 0 1 5.4 16c0-5.85 4.75-10.6 10.6-10.6S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.42 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/>
           </svg>
@@ -418,7 +498,6 @@
         </div>
       </button>
 
-      <!-- Bandera inferior derecha -->
       <svg viewBox="0 0 72 42" class="w-12 sm:w-16 h-auto shrink-0" aria-hidden="true">
         <rect x="0" y="0" width="18" height="14" fill="#08182B"/>
         <rect x="36" y="0" width="18" height="14" fill="#08182B"/>
@@ -459,64 +538,47 @@
   <script>
     // Número fijo de WhatsApp de Don Godoy
     const DON_GODOY_WHATSAPP = '5491161428513';
+    const STAMPS_GOAL = 5;
+    const LOYALTY_STORAGE_KEY = 'don_godoy_club_v1';
 
     let orderMode = 'Delivery';
     let cart = [];
     let toastTimeout = null;
+    let loyaltyData = {
+      phone: '',
+      stamps: 0,
+      historyCount: 0
+    };
 
-    // Las 4 burgers exactas del flyer con sus precios Simple / Doble / Triple
     const BURGERS = [
       {
         id: 'cheese-burger',
         name: 'Cheese Burger',
         desc: 'Hamburguesa con queso cheddar.',
-        prices: { Simple: 7500, Doble: 10900, Triple: 14500 },
-        toppings: ['Queso cheddar'],
-        illustrationType: 'cheese'
+        illustrationType: 'cheese',
+        prices: { Simple: 10000, Doble: 11500, Triple: 13500 }
       },
       {
         id: 'cheese-bacon',
         name: 'Cheese Bacon',
         desc: 'Hamburguesa, queso cheddar y bacon crocante.',
-        prices: { Simple: 8900, Doble: 12900, Triple: 16900 },
-        toppings: ['Queso cheddar', 'Bacon'],
-        illustrationType: 'bacon'
+        illustrationType: 'bacon',
+        prices: { Simple: 11000, Doble: 12500, Triple: 14500 }
       },
       {
         id: 'burger-classic',
         name: 'Burger Classic',
         desc: 'Hamburguesa, lechuga, tomate y queso cheddar.',
-        prices: { Simple: 8500, Doble: 12500, Triple: 16500 },
-        toppings: ['Queso cheddar', 'Lechuga', 'Tomate'],
-        illustrationType: 'classic'
+        illustrationType: 'classic',
+        prices: { Simple: 8500, Doble: 12500, Triple: 16500 }
       },
       {
         id: 'burger-magic',
         name: 'Burger Magic',
         desc: 'Hamburguesa, bacon, huevo, cebolla caramelizada y queso cheddar.',
-        prices: { Simple: 9900, Doble: 13900, Triple: 17900 },
-        toppings: ['Queso cheddar', 'Bacon', 'Huevo', 'Cebolla caramelizada'],
-        illustrationType: 'magic'
+        illustrationType: 'magic',
+        prices: { Simple: 9900, Doble: 13900, Triple: 17900 }
       }
-    ];
-
-    // Extras exactos del flyer
-    const EXTRAS = [
-      { id: 'cheddar-extra', name: 'Cheddar extra', price: 1000 },
-      { id: 'bacon-extra', name: 'Bacon extra', price: 1500 },
-      { id: 'huevo-extra', name: 'Huevo extra', price: 1200 },
-      { id: 'cebolla-extra', name: 'Cebolla caramelizada extra', price: 1200 },
-      { id: 'hamburguesa-extra', name: 'Hamburguesa extra', price: 2500 }
-    ];
-
-    // Checklist visual del cuadro "Personalizá tu burger"
-    const REFERENCE_TOPPINGS = [
-      { name: 'Queso cheddar', defaultChecked: true },
-      { name: 'Bacon', defaultChecked: true },
-      { name: 'Lechuga', defaultChecked: true },
-      { name: 'Tomate', defaultChecked: true },
-      { name: 'Huevo', defaultChecked: false },
-      { name: 'Cebolla caramelizada', defaultChecked: false }
     ];
 
     let activeModalState = {
@@ -532,121 +594,248 @@
       return '$' + Number(amount || 0).toLocaleString('es-AR');
     }
 
-    function showToast(message, icon = '🍔') {
-      const box = document.getElementById('toastBox');
-      const iconEl = document.getElementById('toastIcon');
-      const textEl = document.getElementById('toastText');
-      if (!box || !iconEl || !textEl) return;
+    // Cargar y guardar tarjeta de sellos en el navegador del cliente
+    function loadLoyaltyData() {
+      try {
+        const raw = localStorage.getItem(LOYALTY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          loyaltyData = {
+            phone: String(parsed.phone || ''),
+            stamps: Math.max(0, Number(parsed.stamps || 0)),
+            historyCount: Math.max(0, Number(parsed.historyCount || 0))
+          };
+        }
+      } catch (e) {
+        loyaltyData = { phone: '', stamps: 0, historyCount: 0 };
+      }
+      const phoneInput = document.getElementById('loyaltyPhoneInput');
+      if (phoneInput && loyaltyData.phone) {
+        phoneInput.value = loyaltyData.phone;
+      }
+    }
 
+    function saveLoyaltyData() {
+      try {
+        localStorage.setItem(LOYALTY_STORAGE_KEY, JSON.stringify(loyaltyData));
+      } catch (e) {
+        // Ignorar si el almacenamiento está bloqueado
+      }
+    }
+
+    function getCartBurgerStampsCount() {
+      return cart.reduce((acc, item) => {
+        if (item.isReward || item.size === 'Extra') return acc;
+        return acc + Number(item.qty || 0);
+      }, 0);
+    }
+
+    function hasRewardInCart() {
+      return cart.some((item) => item.isReward === true);
+    }
+
+    function renderLoyaltyCard() {
+      const grid = document.getElementById('stampsGrid');
+      const badge = document.getElementById('stampsCounterBadge');
+      const pendingEl = document.getElementById('loyaltyPendingPreview');
+      const statusText = document.getElementById('loyaltyStatusText');
+      const redeemBtn = document.getElementById('redeemRewardBtn');
+      if (!grid || !badge) return;
+
+      const currentStamps = loyaltyData.stamps;
+      const pendingStamps = getCartBurgerStampsCount();
+      const rewardAlreadyAdded = hasRewardInCart();
+
+      badge.textContent = `${Math.min(currentStamps, STAMPS_GOAL)} / ${STAMPS_GOAL} sellos${currentStamps > STAMPS_GOAL ? ` (+${currentStamps - STAMPS_GOAL})` : ''}`;
+
+      if (pendingEl) {
+        pendingEl.textContent = pendingStamps > 0
+          ? `+${pendingStamps} ${pendingStamps === 1 ? 'sello' : 'sellos'} con este pedido`
+          : '+0 sellos con este pedido';
+      }
+
+      let cellsHTML = '';
+      for (let i = 1; i <= STAMPS_GOAL; i++) {
+        const isStamped = i <= currentStamps;
+        const isPending = !isStamped && i <= (currentStamps + pendingStamps);
+        const isGoalSlot = i === STAMPS_GOAL;
+
+        if (isStamped) {
+          cellsHTML += `
+            <div class="aspect-square rounded-2xl border-[2.5px] border-[#08182B] bg-[#08182B] text-[#FFB81C] flex flex-col items-center justify-center p-1 shadow-[0_2px_0_#08182B]">
+              <span class="text-lg sm:text-xl leading-none">🍔</span>
+              <span class="font-poster font-bold text-[10px] sm:text-xs uppercase mt-0.5">SELLADO</span>
+            </div>
+          `;
+        } else if (isPending) {
+          cellsHTML += `
+            <div class="aspect-square rounded-2xl border-[2.5px] border-dashed border-[#08182B] bg-[#FFB81C]/35 text-[#08182B] flex flex-col items-center justify-center p-1">
+              <span class="text-base sm:text-lg leading-none">🍔</span>
+              <span class="font-extrabold text-[9px] sm:text-[10px] uppercase mt-0.5">EN CARRITO</span>
+            </div>
+          `;
+        } else {
+          cellsHTML += `
+            <div class="aspect-square rounded-2xl border-2 border-dashed border-[#08182B]/40 bg-white text-[#08182B]/45 flex flex-col items-center justify-center p-1">
+              <span class="font-poster font-bold text-sm sm:text-base">${isGoalSlot ? '🎁' : i}</span>
+              <span class="font-extrabold text-[9px] sm:text-[10px] uppercase">${isGoalSlot ? 'GRATIS' : 'SELLO'}</span>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = cellsHTML;
+
+      if (currentStamps >= STAMPS_GOAL && !rewardAlreadyAdded) {
+        redeemBtn.classList.remove('hidden');
+        statusText.innerHTML = `<span class="text-[#08182B] font-extrabold">¡Completaste los 5 sellos!</span> Tocá el botón para sumar tu <strong>Cheese Simple GRATIS</strong> al pedido.`;
+      } else if (rewardAlreadyAdded) {
+        redeemBtn.classList.add('hidden');
+        statusText.innerHTML = `🎁 <strong>¡Premio agregado al pedido!</strong> Al enviarlo por WhatsApp se canjean tus 5 sellos.`;
+      } else {
+        redeemBtn.classList.add('hidden');
+        const remaining = STAMPS_GOAL - currentStamps;
+        statusText.innerHTML = `Te ${remaining === 1 ? 'falta' : 'faltan'} <strong>${remaining} ${remaining === 1 ? 'burger' : 'burgers'}</strong> para llevarte 1 Cheese Simple gratis.`;
+      }
+    }
+
+    function redeemFreeBurgerReward() {
+      if (loyaltyData.stamps < STAMPS_GOAL) {
+        showToast(`Necesitás ${STAMPS_GOAL} sellos para canjear`, '🏆');
+        return;
+      }
+      if (hasRewardInCart()) {
+        showToast('Ya agregaste tu burger gratis a este pedido', '🎁');
+        return;
+      }
+
+      cart.push({
+        title: 'Cheese Burger (PREMIO CLUB DON GODOY)',
+        size: 'Simple',
+        qty: 1,
+        unitPrice: 0,
+        extras: [],
+        removedToppings: [],
+        notes: 'Canje 5 sellos Club Don Godoy',
+        isReward: true
+      });
+
+      renderCart();
+      renderLoyaltyCard();
+      showToast('¡Cheese Simple GRATIS sumada al pedido!', '🎁');
+      document.getElementById('carritoSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(text, icon = '🍔') {
+      const box = document.getElementById('toastBox');
+      const textEl = document.getElementById('toastText');
+      const iconEl = document.getElementById('toastIcon');
+      if (!box || !textEl || !iconEl) return;
+
+      textEl.textContent = text;
       iconEl.textContent = icon;
-      textEl.textContent = message;
       box.classList.remove('opacity-0', '-translate-y-3');
       box.classList.add('opacity-100', 'translate-y-0');
 
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
-        box.classList.remove('opacity-100', 'translate-y-0');
         box.classList.add('opacity-0', '-translate-y-3');
-      }, 2200);
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
     }
 
-    // Genera ilustración SVG a color estilo cómic retro para cada burger + papas fritas
     function getBurgerIllustrationSVG(type) {
-      const topExtra = type === 'magic'
-        ? `
-          <!-- Huevo frito encima -->
-          <path d="M22 44 C18 37 32 34 46 35 C62 34 74 38 68 45 C62 49 28 49 22 44 Z" fill="#FFFFFF" stroke="#08182B" stroke-width="2.6"/>
-          <ellipse cx="45" cy="40" rx="10" ry="5.5" fill="#FFB81C" stroke="#08182B" stroke-width="2.4"/>
-          <!-- Cebolla caramelizada -->
-          <path d="M18 49 Q32 45 45 49 Q58 45 72 49" fill="none" stroke="#8C4A27" stroke-width="3.5" stroke-linecap="round"/>
-        `
-        : '';
+      const fries = `
+        <g>
+          <rect x="86" y="54" width="6" height="24" rx="2" transform="rotate(-14 86 54)" fill="#FFD23F" stroke="#08182B" stroke-width="2.5"/>
+          <rect x="94" y="50" width="6" height="28" rx="2" transform="rotate(-4 94 50)" fill="#FFBD1B" stroke="#08182B" stroke-width="2.5"/>
+          <rect x="103" y="52" width="6" height="26" rx="2" transform="rotate(8 103 52)" fill="#FFD23F" stroke="#08182B" stroke-width="2.5"/>
+          <rect x="111" y="56" width="6" height="24" rx="2" transform="rotate(18 111 56)" fill="#FFBD1B" stroke="#08182B" stroke-width="2.5"/>
+          <rect x="82" y="68" width="28" height="6" rx="2" transform="rotate(-8 82 68)" fill="#FFD23F" stroke="#08182B" stroke-width="2.5"/>
+          <rect x="88" y="75" width="32" height="6" rx="2" transform="rotate(5 88 75)" fill="#FFBD1B" stroke="#08182B" stroke-width="2.5"/>
+        </g>
+      `;
 
-      const middleLayers = type === 'classic'
-        ? `
-          <!-- Lechuga verde ondulada -->
-          <path d="M12 48 Q20 53 28 48 Q36 53 45 48 Q54 53 62 48 Q70 53 78 48" fill="none" stroke="#3FA34D" stroke-width="5" stroke-linecap="round"/>
-          <path d="M12 48 Q20 53 28 48 Q36 53 45 48 Q54 53 62 48 Q70 53 78 48" fill="none" stroke="#08182B" stroke-width="2" stroke-linecap="round"/>
-          <!-- Rodajas de tomate rojo -->
-          <rect x="16" y="52" width="26" height="5.5" rx="2.5" fill="#E63926" stroke="#08182B" stroke-width="2.2"/>
-          <rect x="46" y="52" width="26" height="5.5" rx="2.5" fill="#E63926" stroke="#08182B" stroke-width="2.2"/>
-        `
-        : (type === 'bacon' || type === 'magic')
-          ? `
-            <!-- Tiras de bacon crocante -->
-            <path d="M13 48 Q28 44 44 49 Q60 53 77 47" fill="none" stroke="#C93B2B" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M13 48 Q28 44 44 49 Q60 53 77 47" fill="none" stroke="#08182B" stroke-width="2" stroke-linecap="round"/>
-          `
-          : '';
+      const emphasis = `
+        <path d="M98 20 L110 12 M103 31 L117 28" stroke="#08182B" stroke-width="3" stroke-linecap="round"/>
+      `;
+
+      let middleLayers = '';
+      if (type === 'cheese') {
+        middleLayers = `
+          <rect x="16" y="54" width="76" height="14" rx="7" fill="#5A2A14" stroke="#08182B" stroke-width="3"/>
+          <path d="M15 54 L93 54 L84 65 L66 57 L50 67 L34 57 L20 64 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.8" stroke-linejoin="round"/>
+        `;
+      } else if (type === 'bacon') {
+        middleLayers = `
+          <path d="M16 48 Q32 42 48 48 Q64 54 80 48 Q88 45 94 49 L92 56 Q76 60 60 55 Q44 50 28 55 Q20 57 15 53 Z" fill="#C93B2B" stroke="#08182B" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="16" y="56" width="76" height="13" rx="6.5" fill="#5A2A14" stroke="#08182B" stroke-width="3"/>
+          <path d="M16 56 L92 56 L78 66 L54 58 L32 67 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.8" stroke-linejoin="round"/>
+        `;
+      } else if (type === 'classic') {
+        middleLayers = `
+          <path d="M13 48 Q24 54 34 48 Q45 55 56 48 Q68 55 79 48 Q88 53 96 48 L94 55 Q80 60 66 55 Q52 60 38 55 Q24 60 14 54 Z" fill="#3FA34D" stroke="#08182B" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="19" y="54" width="34" height="7" rx="3.5" fill="#E63926" stroke="#08182B" stroke-width="2.6"/>
+          <rect x="55" y="54" width="34" height="7" rx="3.5" fill="#E63926" stroke="#08182B" stroke-width="2.6"/>
+          <rect x="16" y="61" width="76" height="12" rx="6" fill="#5A2A14" stroke="#08182B" stroke-width="3"/>
+          <path d="M18 61 L90 61 L72 69 L48 62 L28 69 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.6" stroke-linejoin="round"/>
+        `;
+      } else {
+        middleLayers = `
+          <path d="M16 46 C14 52 28 55 44 53 C60 55 88 54 92 48 C94 43 76 41 54 41 C32 41 18 42 16 46 Z" fill="#FFFFFF" stroke="#08182B" stroke-width="2.8"/>
+          <ellipse cx="54" cy="44" rx="13" ry="6.5" fill="#FFB81C" stroke="#08182B" stroke-width="2.6"/>
+          <path d="M16 53 Q36 49 54 54 Q74 58 92 53 L90 59 Q70 63 50 58 Q30 54 16 58 Z" fill="#C93B2B" stroke="#08182B" stroke-width="2.6"/>
+          <rect x="16" y="59" width="76" height="12" rx="6" fill="#5A2A14" stroke="#08182B" stroke-width="3"/>
+          <path d="M18 59 L90 59 L70 68 L48 60 L26 68 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.6" stroke-linejoin="round"/>
+        `;
+      }
 
       return `
-        <svg viewBox="0 0 118 88" class="w-24 h-20 sm:w-28 sm:h-20 shrink-0" aria-hidden="true">
-          <!-- Rayitas de énfasis arriba a la izquierda -->
-          <path d="M14 20 L4 14 M11 30 L2 28" stroke="#08182B" stroke-width="3" stroke-linecap="round"/>
-
-          <!-- Pan superior dorado -->
-          <path d="M15 43 C15 20 75 20 75 43 Z" fill="#F39C2E" stroke="#08182B" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="32" cy="30" rx="2.6" ry="1.5" transform="rotate(-15 32 30)" fill="#FFFDF7"/>
-          <ellipse cx="45" cy="27" rx="2.6" ry="1.5" fill="#FFFDF7"/>
-          <ellipse cx="58" cy="30" rx="2.6" ry="1.5" transform="rotate(15 58 30)" fill="#FFFDF7"/>
-
-          ${topExtra}
+        <svg viewBox="0 0 126 92" class="w-28 sm:w-32 h-auto shrink-0" aria-hidden="true">
+          ${emphasis}
+          <path d="M17 45 C17 18 91 18 91 45 Z" fill="#F39C2E" stroke="#08182B" stroke-width="3"/>
+          <ellipse cx="40" cy="30" rx="2.8" ry="1.6" transform="rotate(-15 40 30)" fill="#FFF3C4"/>
+          <ellipse cx="54" cy="26" rx="2.8" ry="1.6" fill="#FFF3C4"/>
+          <ellipse cx="68" cy="30" rx="2.8" ry="1.6" transform="rotate(15 68 30)" fill="#FFF3C4"/>
+          <ellipse cx="48" cy="36" rx="2.6" ry="1.5" fill="#FFF3C4"/>
+          <ellipse cx="62" cy="36" rx="2.6" ry="1.5" fill="#FFF3C4"/>
+          <path d="M18 71 L90 71 C90 82 80 85 54 85 C28 85 18 82 18 71 Z" fill="#E68A24" stroke="#08182B" stroke-width="3"/>
           ${middleLayers}
-
-          <!-- Queso cheddar derretido -->
-          <path d="M13 54 L77 54 L68 62 L56 57 L45 64 L33 57 L22 61 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.6" stroke-linejoin="round"/>
-
-          <!-- Medallón de carne -->
-          <rect x="15" y="61" width="60" height="11" rx="5.5" fill="#4A2311" stroke="#08182B" stroke-width="3"/>
-
-          <!-- Pan inferior -->
-          <path d="M17 72 L73 72 C73 80 65 83 45 83 C25 83 17 80 17 72 Z" fill="#F39C2E" stroke="#08182B" stroke-width="3" stroke-linejoin="round"/>
-
-          <!-- Montoncito de papas fritas a la derecha -->
-          <g transform="translate(56, 52)">
-            <rect x="6" y="10" width="26" height="5" rx="2" transform="rotate(-24 6 10)" fill="#FFB81C" stroke="#08182B" stroke-width="2.2"/>
-            <rect x="12" y="13" width="28" height="5" rx="2" transform="rotate(-14 12 13)" fill="#FFD147" stroke="#08182B" stroke-width="2.2"/>
-            <rect x="16" y="18" width="28" height="5" rx="2" transform="rotate(-4 16 18)" fill="#FFB81C" stroke="#08182B" stroke-width="2.2"/>
-            <rect x="8" y="21" width="28" height="5" rx="2" transform="rotate(8 8 21)" fill="#FFD147" stroke="#08182B" stroke-width="2.2"/>
-            <rect x="18" y="24" width="27" height="5" rx="2" transform="rotate(16 18 24)" fill="#FFB81C" stroke="#08182B" stroke-width="2.2"/>
-          </g>
+          ${fries}
         </svg>
       `;
     }
 
-    // Renderiza las tarjetas de hamburguesas exactamente con el layout del flyer
     function renderMenu() {
       const container = document.getElementById('menuContainer');
       if (!container) return;
 
-      container.innerHTML = BURGERS.map((burger) => `
-        <article class="flyer-card px-3 py-2.5 sm:px-4 sm:py-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <!-- Izquierda: Ilustración + Nombre cursiva + Descripción -->
-            <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-              ${getBurgerIllustrationSVG(burger.illustrationType)}
+      container.innerHTML = BURGERS.map((b) => `
+        <article class="flyer-card px-3.5 py-3 sm:px-4 sm:py-3.5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              ${getBurgerIllustrationSVG(b.illustrationType)}
               <div class="min-w-0">
-                <h2 class="font-logo text-2xl sm:text-[28px] text-[#08182B] leading-tight">
-                  ${burger.name}
-                </h2>
-                <p class="text-xs sm:text-[13px] font-extrabold text-[#08182B]/90 leading-snug mt-0.5">
-                  ${burger.desc}
+                <h3 class="font-logo text-2xl sm:text-3xl text-[#08182B] leading-tight">
+                  ${b.name}
+                </h3>
+                <p class="text-xs sm:text-[13px] font-bold text-[#08182B]/85 leading-snug mt-0.5">
+                  ${b.desc}
                 </p>
               </div>
             </div>
 
-            <!-- Derecha: Columnas Simple | Doble | Triple divididas por líneas verticales -->
-            <div class="grid grid-cols-3 divide-x-2 divide-[#08182B] border-t-2 sm:border-t-0 pt-2 sm:pt-0 border-[#08182B]/20 shrink-0">
-              ${Object.entries(burger.prices).map(([size, price]) => `
+            <div class="grid grid-cols-3 divide-x-2 divide-[#08182B] border-t-2 md:border-t-0 md:border-l-2 border-[#08182B] pt-2.5 md:pt-0 md:pl-2 shrink-0">
+              ${Object.entries(b.prices).map(([size, price]) => `
                 <button
                   type="button"
-                  onclick="openCustomizeModal('${burger.id}', '${size}')"
-                  class="price-btn px-2 sm:px-3 flex flex-col items-center justify-center text-center group"
+                  onclick="openCustomizeModal('${b.id}', '${size}')"
+                  class="price-btn px-2 sm:px-2.5 py-1 flex flex-col items-center justify-center rounded-xl hover:bg-[#FFB81C]/30"
+                  title="Elegir ${b.name} ${size}"
                 >
-                  <span class="bg-[#08182B] group-hover:bg-[#FFB81C] group-hover:text-[#08182B] text-white font-logo text-sm sm:text-base px-3 py-0.5 rounded-full border border-[#08182B] transition">
+                  <span class="bg-[#08182B] text-white font-logo text-xs sm:text-sm px-2.5 py-0.5 rounded-full leading-tight">
                     ${size}
                   </span>
-                  <span class="font-poster font-bold text-base sm:text-lg text-[#08182B] mt-1 tracking-tight">
+                  <span class="font-poster font-bold text-base sm:text-xl text-[#08182B] mt-1 tracking-tight">
                     ${formatARS(price)}
                   </span>
                 </button>
@@ -657,136 +846,47 @@
       `).join('');
     }
 
-    // Renderiza los extras con checkbox cuadrado redondeado + nombre + +$precio
-    function renderExtras() {
-      const container = document.getElementById('extrasContainer');
-      if (!container) return;
-
-      container.innerHTML = EXTRAS.map((extra) => `
-        <button
-          type="button"
-          onclick="addExtraToOrder('${extra.id}')"
-          class="w-full flex items-center justify-between gap-2 py-1 px-1.5 rounded-xl hover:bg-[#08182B]/5 text-left transition group"
-        >
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="w-5 h-5 rounded-md border-[2.5px] border-[#08182B] bg-white group-hover:bg-[#FFB81C] flex items-center justify-center text-xs font-extrabold shrink-0 transition">
-              +
-            </span>
-            <span class="font-extrabold text-xs sm:text-sm text-[#08182B] truncate">${extra.name}</span>
-          </span>
-          <span class="font-poster font-bold text-sm sm:text-base text-[#08182B] shrink-0">
-            +${formatARS(extra.price)}
-          </span>
-        </button>
-      `).join('');
-    }
-
-    // Renderiza la lista de ingredientes del cuadro "Personalizá tu burger"
-    function renderReferenceBlocks() {
-      const container = document.getElementById('referenceContainer');
-      if (!container) return;
-
-      container.innerHTML = REFERENCE_TOPPINGS.map((item) => `
-        <div class="flex items-center gap-2 text-xs sm:text-[13px] font-extrabold text-[#08182B]">
-          <span class="w-4 h-4 rounded-[5px] border-[2.2px] border-[#08182B] bg-white flex items-center justify-center text-[11px] leading-none shrink-0">
-            ${item.defaultChecked ? '✓' : ''}
-          </span>
-          <span>${item.name}</span>
-        </div>
-      `).join('');
-    }
-
     function calcModalUnitPrice() {
       if (!activeModalState.burger) return 0;
-      const basePrice = activeModalState.burger.prices[activeModalState.size] || 0;
-      const extrasTotal = activeModalState.selectedExtras.reduce((sum, extraId) => {
-        const found = EXTRAS.find((e) => e.id === extraId);
-        return sum + (found ? found.price : 0);
-      }, 0);
-      return basePrice + extrasTotal;
+      return activeModalState.burger.prices[activeModalState.size] || 0;
     }
 
     function renderModalContent() {
-      const burger = activeModalState.burger;
-      const contentEl = document.getElementById('modalContent');
-      if (!burger || !contentEl) return;
+      const b = activeModalState.burger;
+      if (!b) return;
 
-      document.getElementById('modalTitle').textContent = `${burger.name} · ${activeModalState.size}`;
+      document.getElementById('modalTitle').textContent = `${b.name} (${activeModalState.size})`;
       document.getElementById('modalQtyValue').textContent = activeModalState.qty;
       document.getElementById('modalPricePreview').textContent = formatARS(calcModalUnitPrice() * activeModalState.qty);
 
-      contentEl.innerHTML = `
+      document.getElementById('modalContent').innerHTML = `
         <div>
-          <p class="font-extrabold text-xs uppercase tracking-wide mb-1.5 text-[#08182B]">Tamaño</p>
+          <p class="font-extrabold text-xs uppercase tracking-wide mb-1.5">1. Tamaño de burger</p>
           <div class="grid grid-cols-3 gap-2">
-            ${Object.entries(burger.prices).map(([size, price]) => {
-              const selected = activeModalState.size === size;
-              return `
-                <button
-                  type="button"
-                  onclick="setModalSize('${size}')"
-                  class="py-1.5 px-2 rounded-2xl border-[2.5px] border-[#08182B] text-xs font-extrabold transition ${selected ? 'bg-[#08182B] text-white' : 'bg-white text-[#08182B]'}"
-                >
-                  <div class="font-logo text-sm">${size}</div>
-                  <div>${formatARS(price)}</div>
-                </button>
-              `;
-            }).join('')}
+            ${Object.keys(b.prices).map((sz) => `
+              <button
+                type="button"
+                onclick="setModalSize('${sz}')"
+                class="price-btn py-2 px-2 rounded-2xl border-[2.5px] border-[#08182B] text-xs font-extrabold text-center ${
+                  activeModalState.size === sz ? 'bg-[#08182B] text-white' : 'bg-white text-[#08182B]'
+                }"
+              >
+                <div>${sz}</div>
+                <div class="font-poster text-sm mt-0.5">${formatARS(b.prices[sz])}</div>
+              </button>
+            `).join('')}
           </div>
         </div>
 
         <div>
-          <p class="font-extrabold text-xs uppercase tracking-wide mb-1.5 text-[#08182B]">Quitar ingredientes</p>
-          <div class="flex flex-wrap gap-2">
-            ${burger.toppings.map((topping) => {
-              const isRemoved = activeModalState.removedToppings.includes(topping);
-              return `
-                <button
-                  type="button"
-                  onclick="toggleRemovedTopping('${topping.replace(/'/g, "\\'")}')"
-                  class="px-3 py-1 rounded-full border-2 border-[#08182B] text-xs font-extrabold transition ${isRemoved ? 'bg-[#FFD6D6] text-[#8A1414] line-through' : 'bg-white text-[#08182B]'}"
-                >
-                  ${isRemoved ? '✕ ' : '✓ '}${topping}
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <div>
-          <p class="font-extrabold text-xs uppercase tracking-wide mb-1.5 text-[#08182B]">Sumar extras</p>
-          <div class="space-y-1.5">
-            ${EXTRAS.map((extra) => {
-              const checked = activeModalState.selectedExtras.includes(extra.id);
-              return `
-                <label class="flex items-center justify-between px-3 py-2 rounded-2xl border-2 border-[#08182B] ${checked ? 'bg-[#FFB81C]/35' : 'bg-white'} text-xs font-extrabold cursor-pointer">
-                  <span class="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      ${checked ? 'checked' : ''}
-                      onchange="toggleModalExtra('${extra.id}')"
-                      class="w-4 h-4 accent-[#08182B]"
-                    />
-                    <span>${extra.name}</span>
-                  </span>
-                  <span class="font-poster font-bold">+${formatARS(extra.price)}</span>
-                </label>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <div>
-          <label for="modalNoteInput" class="block font-extrabold text-xs uppercase tracking-wide mb-1 text-[#08182B]">
-            Nota para la cocina (opcional)
-          </label>
+          <p class="font-extrabold text-xs uppercase tracking-wide mb-1">2. Nota para la cocina (opcional)</p>
           <input
             id="modalNoteInput"
             type="text"
             value="${activeModalState.notes.replace(/"/g, '&quot;')}"
             oninput="activeModalState.notes = this.value"
-            placeholder="Ej: bien cocida, sin cebolla..."
-            class="w-full px-3.5 py-2 rounded-2xl border-2 border-[#08182B] bg-white text-xs sm:text-sm font-bold focus:outline-none"
+            placeholder="Ej: bien cocida, sin cebolla, papas bien crocantes..."
+            class="w-full px-3.5 py-2 rounded-2xl border-2 border-[#08182B] bg-white text-xs font-bold"
           />
         </div>
       `;
@@ -813,7 +913,6 @@
 
     function closeCustomizeModal() {
       const modal = document.getElementById('customModal');
-      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
@@ -823,54 +922,11 @@
       renderModalContent();
     }
 
-    function toggleRemovedTopping(topping) {
-      if (activeModalState.removedToppings.includes(topping)) {
-        activeModalState.removedToppings = activeModalState.removedToppings.filter((t) => t !== topping);
-      } else {
-        activeModalState.removedToppings.push(topping);
-      }
-      renderModalContent();
-    }
-
-    function toggleModalExtra(extraId) {
-      if (activeModalState.selectedExtras.includes(extraId)) {
-        activeModalState.selectedExtras = activeModalState.selectedExtras.filter((id) => id !== extraId);
-      } else {
-        activeModalState.selectedExtras.push(extraId);
-      }
-      document.getElementById('modalPricePreview').textContent = formatARS(calcModalUnitPrice() * activeModalState.qty);
-    }
-
-    function addExtraToOrder(extraId) {
-      const extra = EXTRAS.find((e) => e.id === extraId);
-      if (!extra) return;
-
-      if (cart.length > 0) {
-        const lastItem = cart[cart.length - 1];
-        lastItem.extras = lastItem.extras || [];
-        lastItem.extras.push(extra.name);
-        lastItem.unitPrice += extra.price;
-        showToast(`Sumaste ${extra.name} a tu burger`, '➕');
-      } else {
-        cart.push({
-          title: extra.name,
-          size: 'Extra',
-          qty: 1,
-          unitPrice: extra.price,
-          extras: [],
-          removedToppings: [],
-          notes: ''
-        });
-        showToast(`Agregaste ${extra.name}`, '➕');
-      }
-
-      renderCart();
-    }
-
     function removeCartItem(index) {
       cart.splice(index, 1);
       renderCart();
-      showToast('Ítem quitado', '🗑️');
+      renderLoyaltyCard();
+      showToast('Ítem quitado del pedido', '🗑️');
     }
 
     function renderCart() {
@@ -880,15 +936,15 @@
       const headerCountEl = document.getElementById('headerCartCount');
       if (!container || !totalEl) return;
 
-      const totalQty = cart.reduce((acc, item) => acc + (item.qty || 1), 0);
-      if (badgeEl) badgeEl.textContent = `${totalQty} ${totalQty === 1 ? 'ítem' : 'ítems'}`;
-      if (headerCountEl) headerCountEl.textContent = String(totalQty);
+      const totalUnits = cart.reduce((acc, item) => acc + item.qty, 0);
+      if (badgeEl) badgeEl.textContent = `${totalUnits} ${totalUnits === 1 ? 'ítem' : 'ítems'}`;
+      if (headerCountEl) headerCountEl.textContent = totalUnits;
 
       if (cart.length === 0) {
         container.innerHTML = `
-          <div class="p-3.5 rounded-2xl border-2 border-dashed border-[#08182B]/35 bg-[#F7F5EE] text-center text-xs sm:text-sm font-extrabold text-[#08182B]/75">
-            Todavía no agregaste burgers. Tocá Simple, Doble o Triple arriba para armar tu pedido.
-          </div>
+          <p class="text-xs sm:text-sm text-[#08182B]/70 font-bold py-2 text-center">
+            Todavía no agregaste burgers. Tocá <strong>Simple</strong>, <strong>Doble</strong> o <strong>Triple</strong> arriba para empezar.
+          </p>
         `;
         totalEl.textContent = formatARS(0);
         return;
@@ -899,20 +955,21 @@
         const subtotal = item.unitPrice * item.qty;
         grandTotal += subtotal;
         return `
-          <div class="p-3 rounded-2xl border-2 border-[#08182B] bg-[#F7F5EE] flex items-start justify-between gap-3">
-            <div class="space-y-0.5">
-              <div class="font-extrabold text-sm sm:text-base text-[#08182B]">
-                ${item.qty}x ${item.title} <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#08182B] text-white">${item.size}</span> — ${formatARS(subtotal)}
+          <div class="p-3 rounded-2xl border-2 border-[#08182B] ${item.isReward ? 'bg-[#FFB81C]/30' : 'bg-[#F7F5EE]'} flex items-start justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-sm">
+                ${item.qty}x ${item.title} (${item.size}) — <span class="font-poster text-base">${item.isReward ? 'GRATIS 🎁' : formatARS(subtotal)}</span>
               </div>
+              ${item.size !== 'Extra' ? `<div class="text-[11px] font-bold text-[#08182B]/75">Incluye papas fritas</div>` : ''}
               ${item.extras && item.extras.length ? `<div class="text-xs font-bold text-[#08182B]/85">+ Extras: ${item.extras.join(', ')}</div>` : ''}
-              ${item.removedToppings && item.removedToppings.length ? `<div class="text-xs font-bold text-[#B91C1C]">Sin: ${item.removedToppings.join(', ')}</div>` : ''}
-              ${item.notes ? `<div class="text-xs font-semibold text-[#08182B]/80">Nota: ${item.notes}</div>` : ''}
+              ${item.removedToppings && item.removedToppings.length ? `<div class="text-xs font-bold text-[#A61C1C]">Sin: ${item.removedToppings.join(', ')}</div>` : ''}
+              ${item.notes ? `<div class="text-xs font-bold text-[#08182B]/80">Nota: ${item.notes}</div>` : ''}
             </div>
             <button
               type="button"
               onclick="removeCartItem(${idx})"
-              aria-label="Eliminar ítem"
-              class="w-7 h-7 rounded-full border-2 border-[#08182B] bg-white hover:bg-[#08182B] hover:text-white text-xs font-extrabold shrink-0 transition"
+              class="w-7 h-7 rounded-full border-2 border-[#08182B] bg-white text-xs font-extrabold flex items-center justify-center shrink-0"
+              title="Eliminar"
             >
               ✕
             </button>
@@ -925,20 +982,40 @@
 
     function sendOrderToWhatsApp() {
       if (cart.length === 0) {
-        showToast('Agregá al menos una burger antes de enviar', '⚠️');
+        showToast('Agregá al menos una burger al pedido', '⚠️');
+        document.getElementById('menuContainer').scrollIntoView({ behavior: 'smooth' });
         return;
       }
 
       const name = document.getElementById('customerName').value.trim();
       const address = document.getElementById('customerAddress').value.trim();
       const notes = document.getElementById('customerNotes').value.trim();
+      const loyaltyPhone = document.getElementById('loyaltyPhoneInput').value.trim();
+
+      if (loyaltyPhone) {
+        loyaltyData.phone = loyaltyPhone;
+      }
+
+      const redeemedReward = hasRewardInCart();
+      const earnedStamps = getCartBurgerStampsCount();
+      const stampsBeforeOrder = loyaltyData.stamps;
+
+      // Actualizar sellos locales al enviar el pedido
+      if (redeemedReward) {
+        loyaltyData.stamps = Math.max(0, loyaltyData.stamps - STAMPS_GOAL) + earnedStamps;
+      } else {
+        loyaltyData.stamps += earnedStamps;
+      }
+      loyaltyData.historyCount += 1;
+      saveLoyaltyData();
+      renderLoyaltyCard();
 
       const lines = [
         `*NUEVO PEDIDO — DON GODOY* 🍔`,
         `Modalidad: *${orderMode}*`
       ];
-
       if (name) lines.push(`Cliente: *${name}*`);
+      if (loyaltyData.phone) lines.push(`Tel. Club Don Godoy: *${loyaltyData.phone}*`);
       if (address) lines.push(`Dirección: *${address}*`);
       lines.push('');
 
@@ -946,36 +1023,73 @@
       cart.forEach((item, idx) => {
         const lineSubtotal = item.unitPrice * item.qty;
         grandTotal += lineSubtotal;
-        lines.push(`${idx + 1}. *${item.qty}x ${item.title}* (${item.size}) — ${formatARS(lineSubtotal)}`);
-        lines.push(`   🍟 _Incluye papas fritas_`);
-        if (item.extras && item.extras.length) {
-          lines.push(`   ➕ *Extras:* ${item.extras.join(', ')}`);
-        }
-        if (item.removedToppings && item.removedToppings.length) {
-          lines.push(`   ❌ *Sin:* ${item.removedToppings.join(', ')}`);
-        }
-        if (item.notes) {
-          lines.push(`   📝 *Nota:* ${item.notes}`);
-        }
+        const priceLabel = item.isReward ? 'GRATIS (Canje 5 sellos)' : formatARS(lineSubtotal);
+        lines.push(`${idx + 1}. *${item.qty}x ${item.title}* (${item.size}) — ${priceLabel}`);
+        if (item.size !== 'Extra') lines.push(`   🍟 _Incluye papas fritas_`);
+        if (item.extras && item.extras.length) lines.push(`   + *Extras:* ${item.extras.join(', ')}`);
+        if (item.removedToppings && item.removedToppings.length) lines.push(`   ✕ *Sin:* ${item.removedToppings.join(', ')}`);
+        if (item.notes) lines.push(`   📝 *Nota:* ${item.notes}`);
       });
 
       lines.push('');
       lines.push(`💰 *TOTAL: ${formatARS(grandTotal)}*`);
-      if (notes) lines.push(`📌 *Aclaración:* ${notes}`);
+      if (redeemedReward) {
+        lines.push(`🎁 *CANJE DE PREMIO:* Usó 5 sellos (Cheese Simple GRATIS) · Sellos restantes: ${loyaltyData.stamps}/${STAMPS_GOAL}`);
+      } else {
+        lines.push(`🏆 *Club Don Godoy:* Tenía ${stampsBeforeOrder} + suma ${earnedStamps} = *${loyaltyData.stamps}/${STAMPS_GOAL} sellos*`);
+      }
+      if (notes) lines.push(`Aclaración: ${notes}`);
       lines.push('¡Gracias Don Godoy! 🙌');
 
-      const cleanPhone = DON_GODOY_WHATSAPP.replace(/\D/g, '');
       const encodedText = encodeURIComponent(lines.join('\n'));
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodedText}`;
-
+      const waUrl = `https://wa.me/${DON_GODOY_WHATSAPP}?text=${encodedText}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
+    function setOrderMode(mode) {
+      orderMode = mode;
+      const btnDelivery = document.getElementById('btnDelivery');
+      const btnPickup = document.getElementById('btnPickup');
+      const deliveryCheck = document.getElementById('deliveryCheckIcon');
+      const pickupCheck = document.getElementById('pickupCheckIcon');
+
+      if (mode === 'Delivery') {
+        btnDelivery.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#08182B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
+        deliveryCheck.className = 'w-6 h-6 rounded-full bg-white text-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
+        deliveryCheck.textContent = '✓';
+
+        btnPickup.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#FCFBF7] text-[#08182B] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
+        pickupCheck.className = 'w-6 h-6 rounded-full border-[2.5px] border-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
+        pickupCheck.textContent = '';
+      } else {
+        btnPickup.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#08182B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
+        pickupCheck.className = 'w-6 h-6 rounded-full bg-white text-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
+        pickupCheck.textContent = '✓';
+
+        btnDelivery.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#FCFBF7] text-[#08182B] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
+        deliveryCheck.className = 'w-6 h-6 rounded-full border-[2.5px] border-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
+        deliveryCheck.textContent = '';
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      loadLoyaltyData();
       renderMenu();
-      renderExtras();
-      renderReferenceBlocks();
       renderCart();
+      renderLoyaltyCard();
+
+      const loyaltyPhoneInput = document.getElementById('loyaltyPhoneInput');
+      if (loyaltyPhoneInput) {
+        loyaltyPhoneInput.addEventListener('input', (e) => {
+          loyaltyData.phone = e.target.value.trim();
+          saveLoyaltyData();
+        });
+      }
+
+      const redeemBtn = document.getElementById('redeemRewardBtn');
+      if (redeemBtn) {
+        redeemBtn.addEventListener('click', redeemFreeBurgerReward);
+      }
 
       document.getElementById('closeModalBtn').addEventListener('click', closeCustomizeModal);
       document.getElementById('customModal').addEventListener('click', (e) => {
@@ -997,61 +1111,32 @@
       });
 
       document.getElementById('confirmAddToCartBtn').addEventListener('click', () => {
-        const burger = activeModalState.burger;
-        if (!burger) return;
-
-        const extraNames = activeModalState.selectedExtras
-          .map((extraId) => {
-            const found = EXTRAS.find((e) => e.id === extraId);
-            return found ? found.name : '';
-          })
-          .filter(Boolean);
+        const b = activeModalState.burger;
+        if (!b) return;
 
         cart.push({
-          title: burger.name,
+          title: b.name,
           size: activeModalState.size,
           qty: activeModalState.qty,
           unitPrice: calcModalUnitPrice(),
-          extras: extraNames,
-          removedToppings: [...activeModalState.removedToppings],
+          extras: [],
+          removedToppings: [],
           notes: activeModalState.notes.trim()
         });
 
         closeCustomizeModal();
         renderCart();
-        showToast(`Sumaste ${activeModalState.qty}x ${burger.name}`, '✅');
+        renderLoyaltyCard();
+        showToast(`${activeModalState.qty}x ${b.name} (${activeModalState.size}) agregada`, '🍔');
       });
 
-      const btnDelivery = document.getElementById('btnDelivery');
-      const btnPickup = document.getElementById('btnPickup');
-      const deliveryCheck = document.getElementById('deliveryCheckIcon');
-      const pickupCheck = document.getElementById('pickupCheckIcon');
-
-      btnDelivery.addEventListener('click', () => {
-        orderMode = 'Delivery';
-        btnDelivery.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#08182B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
-        btnPickup.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#FCFBF7] text-[#08182B] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
-        deliveryCheck.className = 'w-6 h-6 rounded-full bg-white text-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
-        deliveryCheck.textContent = '✓';
-        pickupCheck.className = 'w-6 h-6 rounded-full border-[2.5px] border-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
-        pickupCheck.textContent = '';
-        showToast('Modalidad: Delivery', '🛵');
-      });
-
-      btnPickup.addEventListener('click', () => {
-        orderMode = 'Retiro por el local';
-        btnPickup.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#08182B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
-        btnDelivery.className = 'price-btn rounded-full border-[3px] border-[#08182B] bg-[#FCFBF7] text-[#08182B] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_3px_0_#08182B]';
-        pickupCheck.className = 'w-6 h-6 rounded-full bg-white text-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
-        pickupCheck.textContent = '✓';
-        deliveryCheck.className = 'w-6 h-6 rounded-full border-[2.5px] border-[#08182B] flex items-center justify-center font-extrabold text-sm shrink-0';
-        deliveryCheck.textContent = '';
-        showToast('Modalidad: Retiro por el local', '🏪');
-      });
+      document.getElementById('btnDelivery').addEventListener('click', () => setOrderMode('Delivery'));
+      document.getElementById('btnPickup').addEventListener('click', () => setOrderMode('Retiro por el local'));
 
       document.getElementById('clearCartBtn').addEventListener('click', () => {
         cart = [];
         renderCart();
+        renderLoyaltyCard();
         showToast('Pedido vaciado', '🗑️');
       });
 
