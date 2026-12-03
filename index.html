@@ -69,9 +69,10 @@
     .ribbon-banner {
       background: var(--navy);
       color: #FFFFFF;
-      border-radius: 14px;
       position: relative;
-      box-shadow: 0 3px 0 rgba(8, 24, 43, 0.25);
+      clip-path: polygon(0% 0%, 100% 0%, 96% 50%, 100% 100%, 0% 100%, 4% 50%);
+      padding-left: 1.75rem;
+      padding-right: 1.75rem;
     }
 
     #toastBox {
@@ -152,22 +153,31 @@
       <!-- Mascota chef + Logo Don Godoy -->
       <div class="flex flex-col items-center text-center -mt-1">
         <div class="flex items-center justify-center gap-1 sm:gap-2">
-          <svg viewBox="0 0 140 130" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" aria-hidden="true">
-            <path d="M98 22 L112 14 M104 34 L120 30 M24 58 L10 54 M22 70 L8 72" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
-            <path d="M40 34 C29 28 31 12 46 13 C52 4 78 5 83 15 C96 15 97 30 85 35 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M42 33 Q63 29 84 34" fill="none" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M28 66 C28 36 98 36 98 66 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
-            <ellipse cx="52" cy="52" rx="5.5" ry="7" fill="#FCFBF7" stroke="#08182B" stroke-width="3.2"/>
-            <circle cx="53.5" cy="52" r="3" fill="#08182B"/>
-            <path d="M68 51 Q75 45 82 52" fill="none" stroke="#08182B" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M46 61 Q64 73 82 60" fill="none" stroke="#08182B" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M68 64 C73 72 82 70 80 61" fill="#FCFBF7" stroke="#08182B" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M24 68 Q38 75 50 69 Q64 76 78 69 Q90 75 102 68" fill="none" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
-            <path d="M26 74 C15 74 14 91 27 91 C35 91 38 84 36 75" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
-            <path d="M24 80 L30 80 M24 85 L30 85" stroke="#08182B" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M100 74 C111 74 112 91 99 91 C91 91 88 84 90 75" fill="#FCFBF7" stroke="#08182B" stroke-width="3.8" stroke-linejoin="round"/>
-            <path d="M96 80 L102 80 M96 85 L102 85" stroke="#08182B" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M35 84 L91 84 C91 95 81 98 63 98 C45 98 35 95 35 84 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Mascota burger chef guiñando y relamiéndose, apoyada sobre el cartel -->
+          <svg viewBox="0 0 144 128" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 -mb-4 z-10" aria-hidden="true">
+            <!-- Rayitas de brillo arriba y costado -->
+            <path d="M98 20 L114 11 M105 33 L122 29 M22 56 L7 51 M20 69 L5 71" stroke="#08182B" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- Gorro de chef inclinado -->
+            <path d="M38 35 C27 29 29 11 45 12 C52 3 79 4 85 15 C98 15 99 31 86 36 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M40 34 Q62 29 85 35" fill="none" stroke="#08182B" stroke-width="3.6" stroke-linecap="round"/>
+            <!-- Pan superior de la mascota -->
+            <path d="M26 68 C26 35 100 35 100 68 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="4.2" stroke-linejoin="round"/>
+            <!-- Ojo izquierdo grande -->
+            <ellipse cx="51" cy="53" rx="6" ry="7.8" fill="#FCFBF7" stroke="#08182B" stroke-width="3.4"/>
+            <circle cx="52.8" cy="53" r="3.4" fill="#08182B"/>
+            <!-- Ojo derecho guiñando -->
+            <path d="M68 51 Q76 44 84 52" fill="none" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
+            <!-- Sonrisa + lengüita -->
+            <path d="M45 62 Q63 75 83 61" fill="none" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M69 65 C74 74 84 72 82 62" fill="#FCFBF7" stroke="#08182B" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- Carne / queso ondulado -->
+            <path d="M22 70 Q37 78 50 71 Q64 79 79 71 Q92 78 105 70" fill="none" stroke="#08182B" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- Manito izquierda apoyada en el cartel -->
+            <path d="M25 76 C13 76 12 95 26 95 C35 95 38 87 36 77" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M23 83 L30 83 M23 89 L30 89" stroke="#08182B" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Manito derecha apoyada en el cartel -->
+            <path d="M103 76 C115 76 116 95 102 95 C93 95 90 87 92 77" fill="#FCFBF7" stroke="#08182B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M98 83 L105 83 M98 89 L105 89" stroke="#08182B" stroke-width="2.8" stroke-linecap="round"/>
           </svg>
 
           <div class="text-left">
@@ -202,12 +212,12 @@
     </div>
 
     <!-- Cartel NUESTRA CARTA -->
-    <div class="mt-1 flex items-center justify-center gap-2 sm:gap-4">
+    <div class="mt-0.5 flex items-center justify-center gap-2 sm:gap-4 relative z-0">
       <svg viewBox="0 0 36 44" class="w-7 h-9 shrink-0" aria-hidden="true">
         <path d="M32 10 L10 4 M30 22 L4 22 M32 34 L10 40" stroke="#08182B" stroke-width="4" stroke-linecap="round"/>
       </svg>
 
-      <div class="p-1 rounded-[28px] border-[3px] border-[#08182B] bg-[#FCFBF7] w-full max-w-md">
+      <div class="p-1.5 rounded-[30px] border-[3.5px] border-[#08182B] bg-[#FCFBF7] w-full max-w-md shadow-[0_3px_0_#08182B]">
         <div class="bg-[#08182B] text-white rounded-[22px] py-2 px-5 text-center">
           <span class="font-poster font-bold italic text-2xl sm:text-4xl tracking-wider uppercase">
             NUESTRA CARTA
@@ -221,7 +231,7 @@
     </div>
 
     <!-- Cinta con cajitas de papas fritas -->
-    <div class="mt-2.5 flex items-center justify-center gap-2 sm:gap-3">
+    <div class="mt-2.5 flex items-center justify-center gap-1.5 sm:gap-3">
       <svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" aria-hidden="true">
         <path d="M12 18 L4 12 M10 28 L2 28" stroke="#08182B" stroke-width="3.5" stroke-linecap="round"/>
         <rect x="20" y="10" width="6" height="20" rx="2" transform="rotate(-12 20 10)" fill="#FCFBF7" stroke="#08182B" stroke-width="3"/>
@@ -230,7 +240,7 @@
         <path d="M16 26 L48 26 L44 54 L20 54 Z" fill="#FCFBF7" stroke="#08182B" stroke-width="3.5" stroke-linejoin="round"/>
       </svg>
 
-      <div class="ribbon-banner px-4 sm:px-6 py-2 text-center">
+      <div class="ribbon-banner py-2 text-center">
         <div class="font-poster font-bold italic text-sm sm:text-lg leading-tight tracking-wide uppercase">
           TODAS NUESTRAS BURGERS<br class="sm:hidden" /> VIENEN CON PAPAS FRITAS
         </div>
@@ -255,6 +265,38 @@
 
     <!-- 1. Tarjetas horizontales de hamburguesas -->
     <section id="menuContainer" aria-label="Carta de hamburguesas" class="space-y-3"></section>
+
+    <!-- 1a. Sector de Combos -->
+    <section id="combosSection" class="flyer-card p-4 sm:p-5 bg-[#FCFBF7]" aria-label="Combos">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#08182B]/30 pb-2.5 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🔥</span>
+          <div>
+            <h2 class="font-logo text-2xl sm:text-3xl text-[#08182B] leading-none">Combos</h2>
+            <p class="text-[11px] sm:text-xs font-extrabold text-[#08182B]/75 mt-0.5">
+              Todas las burgers vienen con papas fritas · Sumás 2 sellos por combo
+            </p>
+          </div>
+        </div>
+      </div>
+      <div id="combosContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 1b. Sector de Bebidas -->
+    <section id="drinksSection" class="flyer-card p-4 sm:p-5 bg-[#FCFBF7]" aria-label="Bebidas">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#08182B]/30 pb-2.5 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🥤</span>
+          <div>
+            <h2 class="font-logo text-2xl sm:text-3xl text-[#08182B] leading-none">Bebidas</h2>
+            <p class="text-[11px] sm:text-xs font-extrabold text-[#08182B]/75 mt-0.5">
+              Bien frías para acompañar tu burger
+            </p>
+          </div>
+        </div>
+      </div>
+      <div id="drinksContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </section>
 
     <!-- 2. Tarjeta de Sellos / Puntos Club Don Godoy -->
     <section id="loyaltySection" class="flyer-card p-4 sm:p-5 bg-[#FCFBF7]" aria-label="Club Don Godoy Puntos">
@@ -570,14 +612,46 @@
         name: 'Burger Classic',
         desc: 'Hamburguesa, lechuga, tomate y queso cheddar.',
         illustrationType: 'classic',
-        prices: { Simple: 8500, Doble: 12500, Triple: 16500 }
+        prices: { Simple: 11000, Doble: 12500, Triple: 14500 }
       },
       {
         id: 'burger-magic',
         name: 'Burger Magic',
         desc: 'Hamburguesa, bacon, huevo, cebolla caramelizada y queso cheddar.',
         illustrationType: 'magic',
-        prices: { Simple: 9900, Doble: 13900, Triple: 17900 }
+        prices: { Simple: 11000, Doble: 12500, Triple: 14500 }
+      }
+    ];
+
+    const DRINKS = [
+      {
+        id: 'coca-lata',
+        name: 'Lata de Coca-Cola',
+        desc: '354 ml bien fría',
+        price: 2500
+      },
+      {
+        id: 'coca-1-5',
+        name: 'Botella de 1,5L de Coca-Cola',
+        desc: '1,5 litros ideal para compartir',
+        price: 4500
+      }
+    ];
+
+    const COMBOS = [
+      {
+        id: 'combo-doble-cheese',
+        name: 'Combo 2 Doble Cheese Burger + Coca 1,5L',
+        desc: '2 Cheese Burger Dobles con papas fritas + 1 Coca-Cola de 1,5L.',
+        price: 25000,
+        stampsValue: 2
+      },
+      {
+        id: 'combo-doble-bacon',
+        name: 'Combo 2 Doble Cheese Bacon + Coca 1,5L',
+        desc: '2 Cheese Bacon Dobles con papas fritas + 1 Coca-Cola de 1,5L.',
+        price: 27000,
+        stampsValue: 2
       }
     ];
 
@@ -625,8 +699,9 @@
 
     function getCartBurgerStampsCount() {
       return cart.reduce((acc, item) => {
-        if (item.isReward || item.size === 'Extra') return acc;
-        return acc + Number(item.qty || 0);
+        if (item.isReward || item.size === 'Extra' || item.isDrink) return acc;
+        const unitStamps = Number(item.stampsPerUnit || 1);
+        return acc + Number(item.qty || 0) * unitStamps;
       }, 0);
     }
 
@@ -773,11 +848,16 @@
         `;
       } else if (type === 'classic') {
         middleLayers = `
-          <path d="M13 48 Q24 54 34 48 Q45 55 56 48 Q68 55 79 48 Q88 53 96 48 L94 55 Q80 60 66 55 Q52 60 38 55 Q24 60 14 54 Z" fill="#3FA34D" stroke="#08182B" stroke-width="2.8" stroke-linejoin="round"/>
-          <rect x="19" y="54" width="34" height="7" rx="3.5" fill="#E63926" stroke="#08182B" stroke-width="2.6"/>
-          <rect x="55" y="54" width="34" height="7" rx="3.5" fill="#E63926" stroke="#08182B" stroke-width="2.6"/>
-          <rect x="16" y="61" width="76" height="12" rx="6" fill="#5A2A14" stroke="#08182B" stroke-width="3"/>
-          <path d="M18 61 L90 61 L72 69 L48 62 L28 69 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Lechuga ondulada -->
+          <path d="M13 44 Q24 50 34 44 Q45 51 56 44 Q68 51 79 44 Q88 49 96 44 L94 50 Q80 55 66 50 Q52 55 38 50 Q24 55 14 49 Z" fill="#3FA34D" stroke="#08182B" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Rodajas de tomate -->
+          <rect x="19" y="49" width="33" height="6.5" rx="3.2" fill="#E63926" stroke="#08182B" stroke-width="2.5"/>
+          <rect x="55" y="49" width="33" height="6.5" rx="3.2" fill="#E63926" stroke="#08182B" stroke-width="2.5"/>
+          <!-- Medallón de carne bien marcado y jugoso -->
+          <rect x="15" y="55.5" width="78" height="14.5" rx="7.2" fill="#5A2A14" stroke="#08182B" stroke-width="3.2"/>
+          <path d="M24 62.5 L34 62.5 M49 62.5 L60 62.5 M73 62.5 L82 62.5" stroke="#361608" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Cheddar derretido sobre el medallón -->
+          <path d="M17 55.5 L91 55.5 L77 65 L54 57 L33 66 L21 59 Z" fill="#FFB81C" stroke="#08182B" stroke-width="2.6" stroke-linejoin="round"/>
         `;
       } else {
         middleLayers = `
@@ -844,6 +924,107 @@
           </div>
         </article>
       `).join('');
+    }
+
+    function renderDrinks() {
+      const container = document.getElementById('drinksContainer');
+      if (!container) return;
+
+      container.innerHTML = DRINKS.map((d) => `
+        <div class="p-3 rounded-2xl border-[2.5px] border-[#08182B] bg-[#F7F5EE] flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <h3 class="font-logo text-xl sm:text-2xl text-[#08182B] leading-tight">${d.name}</h3>
+            <p class="text-[11px] sm:text-xs font-bold text-[#08182B]/75">${d.desc}</p>
+            <span class="inline-block font-poster font-bold text-base sm:text-lg text-[#08182B] mt-1">${formatARS(d.price)}</span>
+          </div>
+          <button
+            type="button"
+            onclick="addDrinkToCart('${d.id}')"
+            class="price-btn px-3.5 py-2 rounded-full border-2 border-[#08182B] bg-[#08182B] text-white font-poster font-bold italic text-xs sm:text-sm uppercase shrink-0"
+          >
+            + Sumar
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderCombos() {
+      const container = document.getElementById('combosContainer');
+      if (!container) return;
+
+      container.innerHTML = COMBOS.map((c) => `
+        <div class="p-3.5 rounded-2xl border-[2.5px] border-[#08182B] bg-[#F7F5EE] flex flex-col justify-between gap-2.5">
+          <div>
+            <span class="inline-block bg-[#FFB81C] text-[#08182B] border border-[#08182B] rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase mb-1">
+              +${c.stampsValue} sellos
+            </span>
+            <h3 class="font-logo text-xl sm:text-2xl text-[#08182B] leading-tight">${c.name}</h3>
+            <p class="text-[11px] sm:text-xs font-bold text-[#08182B]/80 mt-0.5">${c.desc}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-[#08182B]/25">
+            <span class="font-poster font-bold text-lg sm:text-xl text-[#08182B]">${formatARS(c.price)}</span>
+            <button
+              type="button"
+              onclick="addComboToCart('${c.id}')"
+              class="price-btn px-3.5 py-2 rounded-full border-2 border-[#08182B] bg-[#08182B] text-white font-poster font-bold italic text-xs sm:text-sm uppercase shrink-0"
+            >
+              + Sumar Combo
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addComboToCart(comboId) {
+      const combo = COMBOS.find((c) => c.id === comboId);
+      if (!combo) return;
+
+      const existing = cart.find((item) => item.comboId === combo.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          comboId: combo.id,
+          title: combo.name,
+          size: 'Combo',
+          qty: 1,
+          unitPrice: combo.price,
+          stampsPerUnit: combo.stampsValue,
+          extras: [],
+          removedToppings: [],
+          notes: '',
+          isCombo: true
+        });
+      }
+
+      renderCart();
+      renderLoyaltyCard();
+      showToast(`${combo.name} sumado al pedido`, '🔥');
+    }
+
+    function addDrinkToCart(drinkId) {
+      const drink = DRINKS.find((d) => d.id === drinkId);
+      if (!drink) return;
+
+      const existing = cart.find((item) => item.drinkId === drink.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          drinkId: drink.id,
+          title: drink.name,
+          size: 'Bebida',
+          qty: 1,
+          unitPrice: drink.price,
+          extras: [],
+          removedToppings: [],
+          notes: '',
+          isDrink: true
+        });
+      }
+
+      renderCart();
+      showToast(`${drink.name} sumada al pedido`, '🥤');
     }
 
     function calcModalUnitPrice() {
@@ -958,9 +1139,9 @@
           <div class="p-3 rounded-2xl border-2 border-[#08182B] ${item.isReward ? 'bg-[#FFB81C]/30' : 'bg-[#F7F5EE]'} flex items-start justify-between gap-2">
             <div>
               <div class="font-extrabold text-sm">
-                ${item.qty}x ${item.title} (${item.size}) — <span class="font-poster text-base">${item.isReward ? 'GRATIS 🎁' : formatARS(subtotal)}</span>
+                ${item.qty}x ${item.title} ${item.isDrink || item.isCombo ? '' : `(${item.size})`} — <span class="font-poster text-base">${item.isReward ? 'GRATIS 🎁' : formatARS(subtotal)}</span>
               </div>
-              ${item.size !== 'Extra' ? `<div class="text-[11px] font-bold text-[#08182B]/75">Incluye papas fritas</div>` : ''}
+              ${item.size !== 'Extra' && !item.isDrink ? `<div class="text-[11px] font-bold text-[#08182B]/75">Incluye papas fritas</div>` : ''}
               ${item.extras && item.extras.length ? `<div class="text-xs font-bold text-[#08182B]/85">+ Extras: ${item.extras.join(', ')}</div>` : ''}
               ${item.removedToppings && item.removedToppings.length ? `<div class="text-xs font-bold text-[#A61C1C]">Sin: ${item.removedToppings.join(', ')}</div>` : ''}
               ${item.notes ? `<div class="text-xs font-bold text-[#08182B]/80">Nota: ${item.notes}</div>` : ''}
@@ -1024,8 +1205,9 @@
         const lineSubtotal = item.unitPrice * item.qty;
         grandTotal += lineSubtotal;
         const priceLabel = item.isReward ? 'GRATIS (Canje 5 sellos)' : formatARS(lineSubtotal);
-        lines.push(`${idx + 1}. *${item.qty}x ${item.title}* (${item.size}) — ${priceLabel}`);
-        if (item.size !== 'Extra') lines.push(`   🍟 _Incluye papas fritas_`);
+        const sizeLabel = item.isDrink || item.isCombo ? '' : ` (${item.size})`;
+        lines.push(`${idx + 1}. *${item.qty}x ${item.title}*${sizeLabel} — ${priceLabel}`);
+        if (item.size !== 'Extra' && !item.isDrink) lines.push(`   🍟 _Incluye papas fritas_`);
         if (item.extras && item.extras.length) lines.push(`   + *Extras:* ${item.extras.join(', ')}`);
         if (item.removedToppings && item.removedToppings.length) lines.push(`   ✕ *Sin:* ${item.removedToppings.join(', ')}`);
         if (item.notes) lines.push(`   📝 *Nota:* ${item.notes}`);
@@ -1075,6 +1257,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadLoyaltyData();
       renderMenu();
+      renderCombos();
+      renderDrinks();
       renderCart();
       renderLoyaltyCard();
 
